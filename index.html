@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIWS Cast ｜ 一言で、メディアが回る。</title>
+<meta name="description" content="テーマを一言入れるだけ。AIがショート動画を作り、あなたが承認したら自動で公開。発信を“自動運転”にするツール、MIWS Cast。先行登録受付中。">
+<!-- OGP -->
+<meta property="og:title" content="MIWS Cast ｜ 一言で、メディアが回る。">
+<meta property="og:description" content="テーマを一言→AIがショート動画→1タップ承認→自動公開。発信が続かないあなたへ。先行登録受付中。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --teal:#0f766e; --teal-d:#0c4a45; --mint:#5eead4; --ink:#0f172a;
+    --muted:#475569; --line:#e2e8f0; --bg:#ffffff; --soft:#f1f5f9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hiragino Sans','Yu Gothic',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  h2{font-size:26px;font-weight:800;margin-bottom:24px;text-align:center}
+  .lead{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 8px}
+  .btn{display:inline-block;background:var(--mint);color:var(--teal-d);font-weight:800;
+    padding:16px 32px;border-radius:999px;text-decoration:none;font-size:17px;border:0;cursor:pointer;
+    box-shadow:0 6px 20px rgba(15,118,110,.25);transition:transform .12s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-block{display:block;width:100%;text-align:center}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,#0f766e 0%,#115e59 60%,#0c4a45 100%);color:#fff;text-align:center;padding:84px 0 72px}
+  .hero .kick{color:var(--mint);font-weight:700;letter-spacing:.04em;margin-bottom:14px;font-size:15px}
+  .hero h1{font-size:clamp(34px,8vw,60px);font-weight:900;line-height:1.2;letter-spacing:.01em}
+  .hero h1 .em{color:var(--mint)}
+  .hero p{color:#e2f7f2;max-width:560px;margin:22px auto 30px;font-size:17px}
+  .brand{position:absolute;top:20px;left:0;right:0;text-align:center;color:#fff;font-weight:800;letter-spacing:.06em;font-size:15px;opacity:.9}
+  .hero-wrap{position:relative}
+
+  /* pains */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+  .card .ic{font-size:30px}
+  .card h3{font-size:16px;margin:10px 0 6px}
+  .card p{font-size:14px;color:var(--muted)}
+
+  /* demo */
+  .demo{background:var(--soft)}
+  .phone{width:230px;max-width:70%;margin:18px auto 0;aspect-ratio:9/16;border-radius:26px;
+    background:linear-gradient(160deg,#0f766e,#0c4a45);color:#d1fae5;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:24px;border:8px solid #0f172a;box-shadow:0 14px 40px rgba(0,0,0,.18);font-size:14px}
+  .demo .cap{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
+  .demo-vid{display:block;width:100%;max-width:760px;margin:6px auto 0;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.18);border:1px solid var(--line)}
+  .sub{text-align:center;margin:42px 0 18px;font-size:19px;font-weight:800}
+  .shots{display:flex;gap:26px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+  .shots figure{margin:0;text-align:center}
+  .shots .pc img{width:min(540px,92vw);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);border:1px solid var(--line)}
+  .shots .ph img{width:min(220px,52vw);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.16);border:1px solid var(--line)}
+  .shots figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+  /* samples */
+  .samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px;max-width:1120px;margin:8px auto 0}
+  .sample{margin:0}
+  .oneword{background:#ecfeff;border:1px solid var(--teal);color:var(--teal-d);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px;text-align:center;margin-bottom:10px;line-height:1.4}
+  .oneword span{color:var(--muted);font-weight:600;font-size:11px;display:block}
+  .yt{display:block;position:relative;width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.16);border:1px solid var(--line)}
+  .yt img{width:100%;height:100%;object-fit:cover;display:block}
+  .yt .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .yt .play b{width:56px;height:56px;border-radius:50%;background:rgba(15,118,110,.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:4px}
+  .yt:hover .play b{background:rgba(15,118,110,1)}
+  .yt .badge-yt{position:absolute;bottom:8px;right:10px;color:#fff;font-size:11px;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:6px}
+
+  /* flow */
+  .flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .step{background:#ecfeff;border:2px solid var(--teal);border-radius:14px;padding:14px 16px;text-align:center;min-width:130px}
+  .step b{display:block;color:var(--teal-d);font-size:15px}
+  .step span{font-size:12px;color:var(--muted)}
+  .step.gate{background:#fff7ed;border-color:#ea580c}
+  .step.gate b{color:#9a3412}
+  .arr{color:var(--teal);font-weight:900;font-size:22px}
+
+  /* why / proof */
+  .panel{background:var(--soft);border-radius:20px;padding:30px;text-align:center;max-width:680px;margin:0 auto}
+  .panel .big{font-size:20px;font-weight:800;margin-bottom:10px}
+  .proof{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px;color:var(--muted)}
+  .badge{display:inline-block;background:var(--teal);color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;font-size:13px}
+
+  /* form */
+  .signup{background:linear-gradient(160deg,#0f766e,#0c4a45);color:#fff;border-radius:24px;padding:40px 28px;text-align:center}
+  .signup h2{color:#fff}
+  .signup p{color:#e2f7f2;max-width:520px;margin:0 auto 22px}
+  .form{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .form input,.form select{padding:15px 16px;border-radius:12px;border:0;font-size:16px;font-family:inherit;width:100%}
+  .form .note{color:#99f6e4;font-size:12px;margin-top:4px}
+  .embed-wrap{max-width:480px;margin:0 auto;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.22)}
+  .embed-wrap iframe{width:100%;height:190px;display:block;border:0}
+  .signup .note{color:#99f6e4;font-size:12px;margin-top:14px}
+
+  /* faq */
+  .faq details{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  .faq summary{font-weight:700;cursor:pointer}
+  .faq p{color:var(--muted);font-size:14px;margin-top:8px}
+
+  footer{background:var(--teal-d);color:#cdeee8;text-align:center;padding:40px 20px;font-size:13px}
+  footer .btn{margin-bottom:18px}
+
+  @media(max-width:680px){
+    .cards{grid-template-columns:1fr}
+    .flow{flex-direction:column}
+    .arr{transform:rotate(90deg)}
+    section{padding:48px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="brand">MIWS Cast</div>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kick">発信が続かない、あなたへ</div>
+      <h1>一言で、<br><span class="em">メディアが回る。</span></h1>
+      <p>テーマを<strong>一言</strong>入れるだけ。AIがショート動画を作り、あなたが<strong>承認</strong>したら自動で公開。
+      ネタ出しも編集も投稿も、もう抱えなくていい。</p>
+      <a href="#signup" class="btn">先行登録する（無料）</a>
+    </div>
+  </header>
+</div>
+
+<!-- PAIN -->
+<section>
+  <div class="wrap">
+    <h2>動画発信、しんどくないですか。</h2>
+    <div class="cards">
+      <div class="card"><div class="ic">🌀</div><h3>ネタが続かない</h3><p>毎日「何を出そう」で止まる。</p></div>
+      <div class="card"><div class="ic">⏳</div><h3>編集に時間が溶ける</h3><p>台本・素材・テロップ…1本に何時間も。</p></div>
+      <div class="card"><div class="ic">😮‍💨</div><h3>結局やめてしまう</h3><p>忙しくて投稿が途切れ、伸びない。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo">
+  <div class="wrap">
+    <h2>「一言」だけで、ここまで。</h2>
+    <p class="lead">入力したのは、テーマの一言だけ。台本・ナレ・画像・編集はすべてAI。<br>下は実際の操作画面（早回し・約18秒）。</p>
+    <video class="demo-vid" src="assets/pc_demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    <h3 class="sub">PCでも、スマホでも。</h3>
+    <div class="shots">
+      <figure class="pc"><img src="assets/pc_preview.png" alt="PC画面：プレビューと1タップ承認"><figcaption>PC：起案 → プレビュー → 承認 → 公開</figcaption></figure>
+      <figure class="ph"><img src="assets/mob_preview.png" alt="スマホ画面：プレビュー"><figcaption>スマホ：同じ流れがそのまま</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLES -->
+<section id="samples">
+  <div class="wrap">
+    <h2>これ、全部「一言」から。</h2>
+    <p class="lead">実際に MIWS Cast で生成した5本。入力したのは、上の“一言”だけ。台本・ナレ・画像・編集はすべてAI。</p>
+    <div class="samples">
+      <figure class="sample">
+        <div class="oneword"><span>入力した一言</span>「今ある材料で献立を考えて」</div>
+        <a class="yt" href="https://youtube.com/shorts/d3kxCowpk5U" target="_blank" rel="noopener">
+          <img src="assets/s_kondate.jpg" alt="生成サンプル：献立"><span class="play"><b>▶</b></span><span class="badge-yt">YouTubeで見る</span>
+        </a>
+      </figure>
+      <figure class="sample">
+        <div class="oneword"><span>入力した一言</span>「メールの角を取る」</div>
+        <a class="yt" href="https://youtube.com/shorts/P3QGWtq4BiE" target="_blank" rel="noopener">
+          <img src="assets/s_mail.jpg" alt="生成サンプル：メール"><span class="play"><b>▶</b></span><span class="badge-yt">YouTubeで見る</span>
+        </a>
+      </figure>
+      <figure class="sample">
+        <div class="oneword"><span>入力した一言</span>「仕事のどこをAIに任せられる？」</div>
+        <a class="yt" href="https://youtube.com/shorts/3f3KxB9j9VY" target="_blank" rel="noopener">
+          <img src="assets/s_tanaoroshi.jpg" alt="生成サンプル：棚卸し"><span class="play"><b>▶</b></span><span class="badge-yt">YouTubeで見る</span>
+        </a>
+      </figure>
+      <figure class="sample">
+        <div class="oneword"><span>入力した一言</span>「会議メモを議事録に」</div>
+        <a class="yt" href="https://youtube.com/shorts/ge68mW1Ql7c" target="_blank" rel="noopener">
+          <img src="assets/s_giji.jpg" alt="生成サンプル：議事録"><span class="play"><b>▶</b></span><span class="badge-yt">YouTubeで見る</span>
+        </a>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section>
+  <div class="wrap">
+    <h2>仕組みはシンプル。</h2>
+    <div class="flow">
+      <div class="step"><b>① 一言入力</b><span>テーマをひとつ</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>② AIが起案</b><span>動画＋投稿文を生成</span></div>
+      <div class="arr">→</div>
+      <div class="step gate"><b>③ 1タップ承認</b><span>あなたが確認</span></div>
+      <div class="arr">→</div>
+      <div class="step"><b>④ 自動で公開</b><span>YouTubeへ</span></div>
+    </div>
+    <p class="lead" style="margin-top:22px">全自動ではなく、<strong>“承認だけ”</strong>。だから事故らない。寝ている間に、メディアが育っていく。</p>
+  </div>
+</section>
+
+<!-- WHY / PROOF -->
+<section class="demo">
+  <div class="wrap">
+    <div class="panel">
+      <div class="big">作っているのは、AIで自分の可能性を実験し続けている人間です。</div>
+      <p class="lead">開発者である私自身が、まずこのツールで自分のメディアを運営しています。<br>「自分で使って、成果を出して、公開する」——その過程ごと、あなたに渡します。</p>
+      <div class="proof"><span class="badge">AI可能性実験家</span><span>Ken（MIWS）</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section id="signup">
+  <div class="wrap">
+    <div class="signup">
+      <h2>先行登録受付中</h2>
+      <p>いちばん最初に使える方を募集します。先行アクセス＋優待価格をご用意。<br>メールアドレスだけ、30秒で完了します。</p>
+      <!-- ▼ MIWS Cast (Substack) 購読＝先行登録。埋め込みでページ内完結 -->
+      <div class="embed-wrap">
+        <iframe src="https://miwscast.substack.com/embed" scrolling="no"></iframe>
+      </div>
+      <div class="note">※購読いただいた方を先行登録者として、優先的にご案内します。いつでも解除できます。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <details><summary>編集スキルやAIの知識は必要ですか？</summary><p>不要です。テーマを一言入れて、出てきたものを承認するだけ。難しい設定はありません。</p></details>
+    <details><summary>どのプラットフォームに対応していますか？</summary><p>まずは <strong>YouTube ショート</strong> の自動投稿に対応。Xは投稿文（動画リンク入り）を生成します。Instagram・TikTokは順次拡張予定です。</p></details>
+    <details><summary>勝手に投稿されたりしませんか？</summary><p>しません。公開は必ず<strong>あなたの承認後</strong>。AIが起案し、人が承認する設計です。</p></details>
+    <details><summary>料金は？</summary><p>先行登録の方に、優待価格を個別にご案内します。まずは登録だけどうぞ。</p></details>
+  </div>
+</section>
+
+<footer>
+  <a href="#signup" class="btn">先行登録する（無料）</a>
+  <div><strong>MIWS Cast</strong> ／ 一言で、メディアが回る。</div>
+  <div style="margin-top:6px;opacity:.7">MIWS ｜ AIで、可能性を広げ続ける。</div>
+</footer>
+
+</body>
+</html>
